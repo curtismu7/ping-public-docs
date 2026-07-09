@@ -21,4 +21,4 @@ services:
       - key: DOCS_CLIENT_SECRET
         sync: false
       - key: DOCS_REDIRECT_URI
-        sync: false
+        value: https://ping-public-docs.onrender.com/oauth/callback
