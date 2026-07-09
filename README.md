@@ -1,7 +1,7 @@
 # Ping public docs
 
 Internal Ping documentation (AI gateways, learning hub, dashboards). **GitHub Pages publishes only a gate page** — not the full HTML tree.
-**Protected documentation is hosted on Render (Docker), not GitHub Pages.** Pages publishes only the gate in `public/`. See **[docs/HOSTING.md](docs/HOSTING.md)** for Render deploy steps.
+**Protected documentation is hosted on Fly.io (Docker), not GitHub Pages.** Pages publishes only the gate in `public/`. See **[docs/HOSTING.md](docs/HOSTING.md)** for Fly deploy steps.
 
 ## URLs
 
@@ -10,7 +10,7 @@ Internal Ping documentation (AI gateways, learning hub, dashboards). **GitHub Pa
 | **Public gate (GitHub Pages)** | https://curtismu7.github.io/ping-public-docs/ | Sign-in required message; link to auth server |
 | **Authenticated docs** | Your deployed auth server (e.g. `/login` then `/`) | Full site from `protected/` |
 
-See **[docs/ACCESS.md](docs/ACCESS.md)** for local run and PingOne setup; **[docs/HOSTING.md](docs/HOSTING.md)** for Render/Docker deployment.
+See **[docs/ACCESS.md](docs/ACCESS.md)** for local run and PingOne setup; **[docs/HOSTING.md](docs/HOSTING.md)** for Fly/Docker deployment.
 
 ## Repository layout
 
@@ -20,7 +20,7 @@ See **[docs/ACCESS.md](docs/ACCESS.md)** for local run and PingOne setup; **[doc
 | [`protected/`](protected/) | **Full static docs** — hub, learning hub, MCP gateway, dashboards (served only after OAuth) |
 | [`server/`](server/) | Express + PingOne OAuth (Authorization Code + PKCE) |
 | [`docs/ACCESS.md`](docs/ACCESS.md) | Access, PingOne, local run |
-| [`docs/HOSTING.md`](docs/HOSTING.md) | Render / Docker hosting |
+| [`docs/HOSTING.md`](docs/HOSTING.md) | Fly.io / Docker hosting |
 
 ### Protected content (examples)
 
@@ -46,9 +46,9 @@ npm start
 Open http://localhost:3000/ — sign in with PingOne.
 
 
-## Deploy protected docs (Render / Docker)
+## Deploy protected docs (Fly.io / Docker)
 
-Use the root [`Dockerfile`](Dockerfile) and [`render.yaml`](render.yaml) blueprint. Full steps: **[docs/HOSTING.md](docs/HOSTING.md)**.
+Use the root [`Dockerfile`](Dockerfile) and [`fly.toml`](fly.toml). Full steps: **[docs/HOSTING.md](docs/HOSTING.md)**.
 
 ## Deploy GitHub Pages
 

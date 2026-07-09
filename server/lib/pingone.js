@@ -23,18 +23,13 @@ export async function exchangeCodeForTokens(config, { code, codeVerifier }) {
     code_verifier: codeVerifier,
   });
 
-  const headers = {
-    'Content-Type': 'application/x-www-form-urlencoded',
-  };
-
   if (config.clientSecret) {
-    const basic = Buffer.from(`${config.clientId}:${config.clientSecret}`).toString('base64');
-    headers.Authorization = `Basic ${basic}`;
+    body.set('client_secret', config.clientSecret);
   }
 
   const response = await fetch(`${config.authBase}/as/token`, {
     method: 'POST',
-    headers,
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body,
   });
 

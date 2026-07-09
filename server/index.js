@@ -27,7 +27,7 @@ app.use(
     cookie: {
       httpOnly: true,
       secure: config.isProduction,
-      sameSite: config.isProduction ? 'none' : 'lax',
+      sameSite: 'lax',
       maxAge: 8 * 60 * 60 * 1000,
     },
   }),
@@ -47,7 +47,12 @@ app.get('/login', (req, res) => {
   req.session.oauth = { state, codeVerifier };
 
   const authorizeUrl = buildAuthorizeUrl(config, { state, codeChallenge });
-  return res.redirect(authorizeUrl);
+  return req.session.save((err) => {
+    if (err) {
+      return res.status(500).send(renderErrorPage('Sign-in failed', 'Could not start login session.'));
+    }
+    return res.redirect(authorizeUrl);
+  });
 });
 
 /** OAuth redirect URI handler — exchange code, enforce email domain, establish session. */
@@ -134,7 +139,7 @@ app.get('*', (req, res, next) => {
   });
 });
 
-app.listen(config.port, () => {
+app.listen(config.port, '0.0.0.0', () => {
   console.log(`Docs auth server listening on http://localhost:${config.port}`);
   console.log(`Serving protected content from ${config.protectedRoot}`);
 });
