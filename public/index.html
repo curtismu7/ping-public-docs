@@ -1,275 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Public Ping documentation: MCP gateway positioning, AI Demo learning hub, OAuth, MCP, and agent identity topics." />
-  <title>Ping Public Docs</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ping Documentation — Sign in required</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-muted: #f6f6f6;
-      --border: #e5e5e5;
-      --text: #1b1b1b;
-      --text-muted: #727272;
-      --brand: #343ced;
-      --brand-soft: #dfe3ff;
-      --grid: #eceff3;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121418;
-        --bg-muted: #1a1d24;
-        --border: #2e3440;
-        --text: #f3f3f3;
-        --text-muted: #a8b0bd;
-        --brand: #a9e0ff;
-        --brand-soft: #1d244d;
-        --grid: #232831;
-        --shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-      }
+      --ping-red: #b8232f;
+      --text: #1a1a1a;
+      --muted: #5c5c5c;
+      --bg: #f6f7f9;
+      --card: #ffffff;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
     body {
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
       min-height: 100vh;
-      background:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-        var(--bg);
-      background-size: 24px 24px, 24px 24px, auto;
-      line-height: 1.5;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
     }
-    .shell { max-width: 1100px; margin: 0 auto; padding: 40px 24px 64px; }
-    .hero { margin-bottom: 36px; }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--brand);
-      background: var(--brand-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); margin: 0 0 12px; letter-spacing: -0.02em; }
-    .lede { color: var(--text-muted); font-size: 1.05rem; max-width: 640px; margin: 0; }
-    .section { margin-top: 40px; }
-    .section h2 {
-      font-size: 1.15rem;
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .doc-card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      background: var(--bg-muted);
-      border: 1px solid var(--border);
+    main {
+      max-width: 32rem;
+      background: var(--card);
       border-radius: 12px;
-      padding: 16px 18px;
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+      padding: 2rem 2.25rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
     }
-    .doc-card:hover {
-      border-color: var(--brand);
-      box-shadow: var(--shadow);
-      transform: translateY(-1px);
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0 0 0.75rem;
     }
-    .doc-card-title { font-weight: 650; font-size: 0.98rem; margin-bottom: 6px; }
-    .doc-card-desc { font-size: 0.84rem; color: var(--text-muted); }
+    p {
+      margin: 0 0 1rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    a.btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      background: var(--ping-red);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    a.btn:hover { filter: brightness(1.05); }
     footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="hero">
-      <div class="eyebrow">Ping identity and AI</div>
-      <h1>Ping Public Docs</h1>
-      <p class="lede">Static documentation for MCP gateway positioning, OAuth and agent identity, and the AI Demo learning hub. No build step — open any page from the links below.</p>
-    </header>
-    <section class="section">
-  <h2>Product positioning</h2>
-  <div class="grid"><a class="doc-card" href="mcp-gateway-positioning.html">
-  <div class="doc-card-title">Ping Gateways for AI</div>
-  <div class="doc-card-desc">MCP gateway positioning, architecture, and how Ping secures AI tool access.</div>
-</a><a class="doc-card" href="learning/agent-guardrails.html">
-  <div class="doc-card-title">Agent Guardrails</div>
-  <div class="doc-card-desc">How Ping keeps an AI agent from doing bad things</div>
-</a><a class="doc-card" href="ai-story-engineering-dashboard.html">
-  <div class="doc-card-title">AI Story Engineering Dashboard</div>
-  <div class="doc-card-desc">Live dashboard for AI story technical big rocks and company items.</div>
-</a></div>
-</section><section class="section">
-  <h2>Developer guides</h2>
-  <div class="grid"><a class="doc-card" href="llama-vscode-setup.html">
-  <div class="doc-card-title">Set up llama-vscode</div>
-  <div class="doc-card-desc">Beginner-friendly guide to installing and configuring llama-vscode locally.</div>
-</a><a class="doc-card" href="learning/index.html">
-  <div class="doc-card-title">AI Demo — Learning Hub (web mirror)</div>
-  <div class="doc-card-desc">Categorized index of all AI Demo learning topics.</div>
-</a></div>
-</section><section class="section">
-  <h2>Getting started</h2>
-  <div class="grid"><a class="doc-card" href="learning/best-practices.html">
-  <div class="doc-card-title">Best Practices</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/agentic-maturity-model.html">
-  <div class="doc-card-title">Agentic Maturity Model</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a></div>
-</section><section class="section">
-  <h2>OAuth and identity</h2>
-  <div class="grid"><a class="doc-card" href="learning/auth-code-pkce.html">
-  <div class="doc-card-title">Auth Code + PKCE</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/pkce-deep-dive.html">
-  <div class="doc-card-title">PKCE Deep Dive</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/ciba-oob.html">
-  <div class="doc-card-title">CIBA (OOB)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/token-exchange-rfc-8693.html">
-  <div class="doc-card-title">Token Exchange (RFC 8693)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/may-act-act-claims.html">
-  <div class="doc-card-title">may_act / act claims</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/actor-token-agent.html">
-  <div class="doc-card-title">Actor Token (Agent)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/step-up-mfa.html">
-  <div class="doc-card-title">Step-up MFA</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/introspection-rfc-7662.html">
-  <div class="doc-card-title">Introspection (RFC 7662)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/pingone-authorize.html">
-  <div class="doc-card-title">PingOne Authorize</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/par-rfc-9126.html">
-  <div class="doc-card-title">PAR (RFC 9126)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/rar-rfc-9396.html">
-  <div class="doc-card-title">RAR (RFC 9396)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/jwt-client-auth-rfc-7523.html">
-  <div class="doc-card-title">JWT Client Auth (RFC 7523)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/oauth-cimd.html">
-  <div class="doc-card-title">OAuth: CIMD</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a></div>
-</section><section class="section">
-  <h2>MCP and agents</h2>
-  <div class="grid"><a class="doc-card" href="learning/mcp-protocol.html">
-  <div class="doc-card-title">MCP Protocol</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/mcp-server-discovery.html">
-  <div class="doc-card-title">MCP Server Discovery</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/mcp-mfa-gate-on-tools.html">
-  <div class="doc-card-title">MCP: MFA Gate on Tools</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/mcp-elicitation.html">
-  <div class="doc-card-title">MCP Elicitation</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/agent-gateway.html">
-  <div class="doc-card-title">Agent Gateway</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/computer-use-agent-cua.html">
-  <div class="doc-card-title">Computer Use Agent (CUA)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/human-in-the-loop.html">
-  <div class="doc-card-title">Human-in-the-loop</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/ping-agent-gateway-security.html">
-  <div class="doc-card-title">Ping Agent Gateway Security</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/pingone-mcp-tools.html">
-  <div class="doc-card-title">PingOne MCP Tools</div>
-  <div class="doc-card-desc">PingOne MCP Tools</div>
-</a></div>
-</section><section class="section">
-  <h2>Standards and architecture</h2>
-  <div class="grid"><a class="doc-card" href="learning/rfc-spec-index.html">
-  <div class="doc-card-title">RFC &amp; Spec Index</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/intent-auth-standards.html">
-  <div class="doc-card-title">Intent Auth Standards</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/ietf-standards-agentic.html">
-  <div class="doc-card-title">IETF Standards: Agentic</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/id-jag-cross-app-access.html">
-  <div class="doc-card-title">ID-JAG / Cross-App Access</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/architecture-diagram.html">
-  <div class="doc-card-title">Architecture Diagram</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/architecture.html">
-  <div class="doc-card-title">Architecture</div>
-  <div class="doc-card-desc">️ Architecture</div>
-</a><a class="doc-card" href="learning/architecture/token-flow.html">
-  <div class="doc-card-title">AI-Demo Architecture — token-flow overlay</div>
-  <div class="doc-card-desc">System architecture with token-flow overlay</div>
-</a><a class="doc-card" href="learning/token-chain-edu.html">
-  <div class="doc-card-title">Token Chain (edu)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/sensitive-data-disclosure.html">
-  <div class="doc-card-title">Sensitive Data &amp; Disclosure</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/authzen.html">
-  <div class="doc-card-title">AuthZEN</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/machine-iam-for-agentic-ai.html">
-  <div class="doc-card-title">Machine IAM for Agentic AI</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a></div>
-</section><section class="section">
-  <h2>AI ecosystem</h2>
-  <div class="grid"><a class="doc-card" href="learning/langchain-lcel-langgraph.html">
-  <div class="doc-card-title">LangChain (LCEL + LangGraph)</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/agent-builder-landscape.html">
-  <div class="doc-card-title">Agent Builder Landscape</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/llm-landscape.html">
-  <div class="doc-card-title">LLM Landscape</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/ai-platform-landscape.html">
-  <div class="doc-card-title">AI Platform Landscape</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/ai-primer.html">
-  <div class="doc-card-title">AI Primer</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/agent-tech-comparison.html">
-  <div class="doc-card-title">Agent Tech Comparison</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/server-capabilities.html">
-  <div class="doc-card-title">Server Capabilities</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a><a class="doc-card" href="learning/glean-pingone.html">
-  <div class="doc-card-title">Glean + PingOne</div>
-  <div class="doc-card-desc">Learning topic from the AI Demo hub.</div>
-</a></div>
-</section>
-    <footer>Hosted on GitHub Pages · <a href="https://github.com/curtismu7/ping-public-docs">curtismu7/ping-public-docs</a></footer>
-  </div>
+  <main>
+    <h1>Ping internal documentation</h1>
+    <p>
+      Full documentation is not published on this public URL. Access requires
+      Ping Identity sign-in through our authenticated docs server.
+    </p>
+    <p>
+      If you are a Ping employee or authorized partner, use the link below to sign in.
+    </p>
+    <!-- Update href to your deployed auth server /login URL (see docs/ACCESS.md). -->
+    <a class="btn" id="login-link" href="http://localhost:3000/login">Sign in with Ping Identity</a>
+    <footer>
+      Public gate only — no sensitive content is hosted on GitHub Pages.
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var authLogin = params.get('authLogin');
+      if (authLogin) {
+        document.getElementById('login-link').href = authLogin;
+      }
+    })();
+  </script>
 </body>
 </html>

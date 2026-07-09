@@ -1,4 +1,5 @@
 name: Deploy GitHub Pages
+# Publishes public/ only (gate page). Full docs live in protected/ and require the auth server.
 
 on:
   push:
