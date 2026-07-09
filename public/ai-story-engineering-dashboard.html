@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Story Engineering Dashboard</title>
+  <script>
+    window.APP_DATA = {"metadata": {"title": "AI Story Engineering Dashboard", "description": "Live Glean-backed dashboard for AI story technical big rocks and company items.", "generated_at": "2026-07-09T21:14:42.453103+00:00", "note": "Top status totals reflect all 13 dashboard items."}, "counts": {"green": 2, "yellow": 5, "red": 6}, "technical_items": [{"rank": 1, "title": "Agent identity & lifecycle", "status": "green", "status_label": "GREEN", "why": "This is the foundation of the story: agents need to exist as first-class identities with ownership, lifecycle, credentials, and access controls.", "where": "Current product docs continue to show AI agents as first-class OAuth identities that can be onboarded, enabled, updated, disabled, and managed with ownership and lifecycle controls.", "citation": "item_1"}, {"rank": 2, "title": "Delegated access / token exchange", "status": "yellow", "status_label": "YELLOW", "why": "This is what makes agent-on-behalf-of-user access secure without reusing human credentials directly.", "where": "The current PingOne and AIC AI-agent documentation reinforces token exchange and on-behalf-of flows, but it still reads as a capability pillar that needs broader field simplification and repetition in the story.", "citation": "item_2"}, {"rank": 3, "title": "Fine-grained authorization for agent-to-tool/resource access", "status": "yellow", "status_label": "YELLOW", "why": "This is where the story moves from basic app registration to real policy control over what an agent can do, against which APIs, tools, and resources.", "where": "PingOne Authorize is clearly positioned as the policy layer, with services, statements, and dynamic authorization features, but the full delegated-agent story still benefits from clearer end-to-end packaging.", "citation": "item_3"}, {"rank": 4, "title": "MCP runtime enforcement / gateway", "status": "yellow", "status_label": "YELLOW", "why": "This is the runtime control plane for validating, auditing, and enforcing policy when agents access tools and APIs.", "where": "Current docs show PingOne Authorize integrating natively with PingGateway and other gateway patterns for API Access Management, which is strong, but still feels like an emerging architecture pattern rather than a fully normalized story in every field motion.", "citation": "item_4"}, {"rank": 5, "title": "Cross-platform governance & discovery for external agent platforms", "status": "red", "status_label": "RED", "why": "Real customers will use multiple runtimes and external agent platforms. If Ping cannot discover, govern, and integrate across them, the AI story stays incomplete.", "where": "The current AI story still emphasizes broad control across tools and services, but cross-platform discovery, governance, and runtime integration remain the clearest open gap relative to the ambition of the story.", "citation": "item_5"}, {"rank": 6, "title": "ID-JAG (AXA)", "status": "red", "status_label": "RED", "why": "This is a concrete competitive signal around delegated cross-app identity propagation for agents and apps.", "where": "Okta continues to position ID-JAG in Cross-App Access as a short-lived, one-time-use, downscoped identity assertion that can be exchanged for scoped access to a target app or agent. That makes it an externally visible competitive narrative we should track directly.", "citation": "item_6"}, {"rank": 7, "title": "PingOne Authorize around AI features", "status": "yellow", "status_label": "ACTIVE / YELLOW", "why": "Authorize is becoming the policy brain for AI use cases where customers need runtime, context-aware control over agent actions.", "where": "The current documentation and developer content tie Authorize to AI agents, PingGateway, policy statements, risk/context services, and ChatGPT-app security patterns. That is strong momentum, but it is still an area to package more explicitly as part of the overall AI story.", "citation": "item_7"}], "company_groups": [{"title": "Other / Uncategorized", "items": [{"rank": 8, "title": "Demos (demo engineering bucket)", "badge_label": "OTHER", "status": "green", "status_label": "GREEN", "detail_1": "A reusable bucket for polished demo assets, demo engineering environments, walkthroughs, recordings, and repeatable customer-facing showcases.", "detail_2": "This helps turn one-off AI stories into repeatable field motions that can be reused across accounts and specialist teams.", "citation": "company_items_image"}, {"rank": 9, "title": "Architecture patterns", "badge_label": "OTHER", "status": "red", "status_label": "RED", "detail_1": "Reference patterns for the main AI designs we need to explain repeatedly: personal assistants, digital assistants, delegated access, MCP protection, and agent-to-agent flows.", "detail_2": "This gives the field a standard way to frame solution designs without rebuilding the architecture narrative from scratch each time.", "citation": "company_items_image"}, {"rank": 10, "title": "Customer Office Hours", "badge_label": "OTHER", "status": "red", "status_label": "RED", "detail_1": "A structured forum for live customer Q&A, design validation, working sessions, and follow-up guidance around Identity for AI opportunities.", "detail_2": "This helps accelerate deal progression while also creating a feedback loop from real customer objections and design questions back into the story and roadmap.", "citation": "company_items_image"}]}, {"title": "Company Issues (name TBD)", "items": [{"rank": 11, "title": "Slide Deck – Cohesive Ping for all AI story / Blueprint for AI", "badge_label": "COMPANY ISSUE", "status": "red", "status_label": "RED", "detail_1": "A single cohesive company narrative deck that aligns products, positioning, use cases, and reference architecture into one repeatable AI story.", "detail_2": "This fills the internal storytelling gap between product details and field messaging, so teams present one joined-up blueprint instead of fragmented product views.", "citation": "company_items_image"}]}, {"title": "Platform Features", "items": [{"rank": 12, "title": "Product roadmaps across all 4 platforms", "badge_label": "PLATFORM FEATURE", "status": "red", "status_label": "RED", "detail_1": "A unified roadmap view showing current and planned AI capabilities across the major platforms involved in the story.", "detail_2": "This helps expose sequencing, overlaps, and dependencies so the field can explain where the story is real now versus where it is still evolving.", "citation": "company_items_image"}, {"rank": 13, "title": "Protocol vetting and updates", "badge_label": "PLATFORM FEATURE", "status": "yellow", "status_label": "YELLOW", "detail_1": "An ongoing track for evaluating and updating Ping’s position on emerging protocols and patterns such as MCP, token exchange, delegated-agent flows, and related standards.", "detail_2": "This matters because the AI story is partly a standards story, and product positioning needs to stay aligned as the protocols and market language evolve.", "citation": "company_items_image"}]}], "citations": {"__refresh_data_py__": {"kind": "code", "code": "import asyncio\nimport json\nimport os\nfrom datetime import datetime, timezone\n\n\ndef status_counts(technical_items, company_groups):\n    counts = {'green': 0, 'yellow': 0, 'red': 0}\n    for item in technical_items:\n        status = item.get('status')\n        if status in counts:\n            counts[status] += 1\n    return counts\nfrom pathlib import Path\n\nfrom tool_sdk import glean_search, web_search\n\nAPP_DIR = Path(__file__).parent\nDATA_PATH = APP_DIR / 'data.json'\nTMP_PATH = APP_DIR / 'data.json.tmp'\nIMAGE_URL = 'https://pingidentity-be.glean.com/api/v1/downloadchatfile/5a7a4ecb861d4fab83376c3c0e6a38f0'\n\n\ndef link(title: str, url: str) -> str:\n    return f'[{title}]({url})'\n\n\ndef first_doc(search_result: dict, title_contains: str | None = None) -> dict | None:\n    docs = search_result.get('documents', [])\n    if not title_contains:\n        return docs[0] if docs else None\n    needle = title_contains.lower()\n    for doc in docs:\n        if needle in doc.get('title', '').lower():\n            return doc\n    return docs[0] if docs else None\n\n\nasync def fetch_sources() -> dict:\n    \"\"\"Fetch the live source set used to build the dashboard.\"\"\"\n    # --- citation_start [source_fetch] ---\n    # Pull the current PingOne AI agent docs, current PingOne Authorize docs,\n    # the current internal AI story doc, and current public Okta material on ID-JAG.\n    ai_agents, authorize_ai, ai_story, okta = await asyncio.gather(\n        glean_search('AI Agents PingOne', sort_by_recency=True, num_results=6),\n        glean_search('PingOne Authorize AI', sort_by_recency=True, num_results=6),\n        glean_search('The AI story', sort_by_recency=True, num_results=5),\n        web_search('Okta ID-JAG site:okta.com'),\n    )\n    # --- citation_end [source_fetch] ---\n    return {\n        'ai_agents': ai_agents[0],\n        'authorize_ai': authorize_ai[0],\n        'ai_story': ai_story[0],\n        'okta': okta[0],\n    }\n\n\nasync def build_technical_items(sources: dict) -> list[dict]:\n    \"\"\"Assemble the seven technical big rocks and their live-backed descriptions.\"\"\"\n    ai_agents_doc = first_doc(sources['ai_agents'], 'AI Agents | PingOne')\n    aic_overview_doc = first_doc(sources['ai_agents'], 'Secure your AI-driven solutions using AI agents')\n    on_behalf_doc = first_doc(sources['ai_agents'], 'on behalf of')\n    authorize_services_doc = first_doc(sources['authorize_ai'], 'Authorization services')\n    authorize_gateway_doc = first_doc(sources['authorize_ai'], 'API gateway integrations')\n    authorize_statements_doc = first_doc(sources['authorize_ai'], 'Statements')\n    authorize_tag_doc = first_doc(sources['authorize_ai'], 'Tag: #PingOne Authorize')\n    ai_story_doc = first_doc(sources['ai_story'], 'The AI story')\n    okta_results = sources['okta'].get('results', [])\n    okta_xaa = next((r for r in okta_results if 'xaa.dev' in r.get('url', '')), okta_results[0] if okta_results else None)\n    okta_agent = next((r for r in okta_results if 'agent-identity' in r.get('url', '')), okta_results[1] if len(okta_results) > 1 else okta_xaa)\n\n    # --- citation_start [technical_big_rocks] ---\n    # Statuses are intentionally carried forward from the existing dashboard structure,\n    # while the descriptive copy is refreshed against the latest docs and public references.\n    items = [\n        {\n            'rank': 1,\n            'title': 'Agent identity & lifecycle',\n            'status': 'green',\n            'status_label': 'GREEN',\n            'why': 'This is the foundation of the story: agents need to exist as first-class identities with ownership, lifecycle, credentials, and access controls.',\n            'where': 'Current product docs continue to show AI agents as first-class OAuth identities that can be onboarded, enabled, updated, disabled, and managed with ownership and lifecycle controls.',\n            'citation': 'item_1',\n        },\n        {\n            'rank': 2,\n            'title': 'Delegated access / token exchange',\n            'status': 'yellow',\n            'status_label': 'YELLOW',\n            'why': 'This is what makes agent-on-behalf-of-user access secure without reusing human credentials directly.',\n            'where': 'The current PingOne and AIC AI-agent documentation reinforces token exchange and on-behalf-of flows, but it still reads as a capability pillar that needs broader field simplification and repetition in the story.',\n            'citation': 'item_2',\n        },\n        {\n            'rank': 3,\n            'title': 'Fine-grained authorization for agent-to-tool/resource access',\n            'status': 'yellow',\n            'status_label': 'YELLOW',\n            'why': 'This is where the story moves from basic app registration to real policy control over what an agent can do, against which APIs, tools, and resources.',\n            'where': 'PingOne Authorize is clearly positioned as the policy layer, with services, statements, and dynamic authorization features, but the full delegated-agent story still benefits from clearer end-to-end packaging.',\n            'citation': 'item_3',\n        },\n        {\n            'rank': 4,\n            'title': 'MCP runtime enforcement / gateway',\n            'status': 'yellow',\n            'status_label': 'YELLOW',\n            'why': 'This is the runtime control plane for validating, auditing, and enforcing policy when agents access tools and APIs.',\n            'where': 'Current docs show PingOne Authorize integrating natively with PingGateway and other gateway patterns for API Access Management, which is strong, but still feels like an emerging architecture pattern rather than a fully normalized story in every field motion.',\n            'citation': 'item_4',\n        },\n        {\n            'rank': 5,\n            'title': 'Cross-platform governance & discovery for external agent platforms',\n            'status': 'red',\n            'status_label': 'RED',\n            'why': 'Real customers will use multiple runtimes and external agent platforms. If Ping cannot discover, govern, and integrate across them, the AI story stays incomplete.',\n            'where': 'The current AI story still emphasizes broad control across tools and services, but cross-platform discovery, governance, and runtime integration remain the clearest open gap relative to the ambition of the story.',\n            'citation': 'item_5',\n        },\n        {\n            'rank': 6,\n            'title': 'ID-JAG (AXA)',\n            'status': 'red',\n            'status_label': 'RED',\n            'why': 'This is a concrete competitive signal around delegated cross-app identity propagation for agents and apps.',\n            'where': 'Okta continues to position ID-JAG in Cross-App Access as a short-lived, one-time-use, downscoped identity assertion that can be exchanged for scoped access to a target app or agent. That makes it an externally visible competitive narrative we should track directly.',\n            'citation': 'item_6',\n        },\n        {\n            'rank': 7,\n            'title': 'PingOne Authorize around AI features',\n            'status': 'yellow',\n            'status_label': 'ACTIVE / YELLOW',\n            'why': 'Authorize is becoming the policy brain for AI use cases where customers need runtime, context-aware control over agent actions.',\n            'where': 'The current documentation and developer content tie Authorize to AI agents, PingGateway, policy statements, risk/context services, and ChatGPT-app security patterns. That is strong momentum, but it is still an area to package more explicitly as part of the overall AI story.',\n            'citation': 'item_7',\n        },\n    ]\n    # --- citation_end [technical_big_rocks] ---\n\n    text_citations = {\n        'item_1': {\n            'explanation': 'Current lifecycle guidance comes from ' + link(ai_agents_doc['title'], ai_agents_doc['url']) + ' and the current AIC overview ' + link(aic_overview_doc['title'], aic_overview_doc['url']) + '.'\n        },\n        'item_2': {\n            'explanation': 'Delegated access is reinforced in ' + link(ai_agents_doc['title'], ai_agents_doc['url']) + ' and the AIC on-behalf-of flow page ' + link(on_behalf_doc['title'], on_behalf_doc['url']) + '.'\n        },\n        'item_3': {\n            'explanation': 'Fine-grained policy control is grounded in ' + link(authorize_services_doc['title'], authorize_services_doc['url']) + ' and ' + link(authorize_statements_doc['title'], authorize_statements_doc['url']) + '.'\n        },\n        'item_4': {\n            'explanation': 'Gateway/runtime enforcement is reflected in ' + link(authorize_gateway_doc['title'], authorize_gateway_doc['url']) + ' and ' + link(authorize_services_doc['title'], authorize_services_doc['url']) + '.'\n        },\n        'item_5': {\n            'explanation': 'The open cross-platform story is anchored in the current internal narrative doc ' + link(ai_story_doc['title'], ai_story_doc['url']) + ' alongside the broad AI-agent platform framing in ' + link(aic_overview_doc['title'], aic_overview_doc['url']) + '.'\n        },\n        'item_6': {\n            'explanation': 'The ID-JAG competitive signal comes from Okta’s public material: ' + link(okta_xaa['title'], okta_xaa['url']) + ' and ' + link(okta_agent['title'], okta_agent['url']) + '.'\n        },\n        'item_7': {\n            'explanation': 'Authorize AI updates are visible across ' + link(authorize_services_doc['title'], authorize_services_doc['url']) + ', ' + link(authorize_gateway_doc['title'], authorize_gateway_doc['url']) + ', ' + link(authorize_statements_doc['title'], authorize_statements_doc['url']) + ', and the developer portal tag page ' + link(authorize_tag_doc['title'], authorize_tag_doc['url']) + '.'\n        },\n    }\n    return items, text_citations\n\n\ndef build_company_groups() -> tuple[list[dict], dict]:\n    \"\"\"Build the company-item sections derived from the uploaded image rows.\"\"\"\n    # --- citation_start [company_items] ---\n    # These rows come from the uploaded image supplied by the user. We preserve\n    # the image's column-2 categories and flesh out the descriptions for display.\n    groups = [\n        {\n            'title': 'Other / Uncategorized',\n            'items': [\n                {\n                    'rank': 8,\n                    'title': 'Demos (demo engineering bucket)',\n                    'badge_label': 'OTHER',\n                    'status': 'green',\n                    'status_label': 'GREEN',\n                    'detail_1': 'A reusable bucket for polished demo assets, demo engineering environments, walkthroughs, recordings, and repeatable customer-facing showcases.',\n                    'detail_2': 'This helps turn one-off AI stories into repeatable field motions that can be reused across accounts and specialist teams.',\n                    'citation': 'company_items_image',\n                },\n                {\n                    'rank': 9,\n                    'title': 'Architecture patterns',\n                    'badge_label': 'OTHER',\n                    'status': 'red',\n                    'status_label': 'RED',\n                    'detail_1': 'Reference patterns for the main AI designs we need to explain repeatedly: personal assistants, digital assistants, delegated access, MCP protection, and agent-to-agent flows.',\n                    'detail_2': 'This gives the field a standard way to frame solution designs without rebuilding the architecture narrative from scratch each time.',\n                    'citation': 'company_items_image',\n                },\n                {\n                    'rank': 10,\n                    'title': 'Customer Office Hours',\n                    'badge_label': 'OTHER',\n                    'status': 'red',\n                    'status_label': 'RED',\n                    'detail_1': 'A structured forum for live customer Q&A, design validation, working sessions, and follow-up guidance around Identity for AI opportunities.',\n                    'detail_2': 'This helps accelerate deal progression while also creating a feedback loop from real customer objections and design questions back into the story and roadmap.',\n                    'citation': 'company_items_image',\n                },\n            ],\n        },\n        {\n            'title': 'Company Issues (name TBD)',\n            'items': [\n                {\n                    'rank': 11,\n                    'title': 'Slide Deck – Cohesive Ping for all AI story / Blueprint for AI',\n                    'badge_label': 'COMPANY ISSUE',\n                    'status': 'red',\n                    'status_label': 'RED',\n                    'detail_1': 'A single cohesive company narrative deck that aligns products, positioning, use cases, and reference architecture into one repeatable AI story.',\n                    'detail_2': 'This fills the internal storytelling gap between product details and field messaging, so teams present one joined-up blueprint instead of fragmented product views.',\n                    'citation': 'company_items_image',\n                },\n            ],\n        },\n        {\n            'title': 'Platform Features',\n            'items': [\n                {\n                    'rank': 12,\n                    'title': 'Product roadmaps across all 4 platforms',\n                    'badge_label': 'PLATFORM FEATURE',\n                    'status': 'red',\n                    'status_label': 'RED',\n                    'detail_1': 'A unified roadmap view showing current and planned AI capabilities across the major platforms involved in the story.',\n                    'detail_2': 'This helps expose sequencing, overlaps, and dependencies so the field can explain where the story is real now versus where it is still evolving.',\n                    'citation': 'company_items_image',\n                },\n                {\n                    'rank': 13,\n                    'title': 'Protocol vetting and updates',\n                    'badge_label': 'PLATFORM FEATURE',\n                    'status': 'yellow',\n                    'status_label': 'YELLOW',\n                    'detail_1': 'An ongoing track for evaluating and updating Ping’s position on emerging protocols and patterns such as MCP, token exchange, delegated-agent flows, and related standards.',\n                    'detail_2': 'This matters because the AI story is partly a standards story, and product positioning needs to stay aligned as the protocols and market language evolve.',\n                    'citation': 'company_items_image',\n                },\n            ],\n        },\n    ]\n    # --- citation_end [company_items] ---\n    text_citations = {\n        'company_items_image': {\n            'explanation': 'These Company Items were transcribed from the uploaded image provided in this conversation: ' + link('image.png', IMAGE_URL) + '.'\n        }\n    }\n    return groups, text_citations\n\n\ndef build_counts(technical_items: list[dict], company_groups: list[dict]) -> dict:\n    \"\"\"Count Technical big rocks only for the summary tiles.\"\"\"\n    # --- citation_start [technical_counts] ---\n    counts = status_counts(technical_items, company_groups)\n    # --- citation_end [technical_counts] ---\n    return counts\n\n\nasync def main() -> None:\n    try:\n        sources = await fetch_sources()\n        technical_items, technical_citations = await build_technical_items(sources)\n        company_groups, company_citations = build_company_groups()\n        counts = build_counts(technical_items, company_groups)\n\n        payload = {\n            'metadata': {\n                'title': 'AI Story Engineering Dashboard',\n                'description': 'Live Glean-backed dashboard for AI story technical big rocks and company items.',\n                'generated_at': datetime.now(timezone.utc).isoformat(),\n                'note': 'Top status totals reflect the Technical big rocks section only.',\n            },\n            'counts': counts,\n            'technical_items': technical_items,\n            'company_groups': company_groups,\n            'text_citations': {\n                **technical_citations,\n                **company_citations,\n            },\n        }\n    except Exception as e:\n        payload = {'error': str(e)}\n\n    TMP_PATH.write_text(json.dumps(payload, indent=2))\n    os.replace(TMP_PATH, DATA_PATH)\n\n\nif __name__ == '__main__':\n    asyncio.run(main())\n", "language": "python", "start_line": 1, "end_line": 298}, "source_fetch": {"kind": "code", "code": "    # Pull the current PingOne AI agent docs, current PingOne Authorize docs,\n    # the current internal AI story doc, and current public Okta material on ID-JAG.\n    ai_agents, authorize_ai, ai_story, okta = await asyncio.gather(\n        glean_search('AI Agents PingOne', sort_by_recency=True, num_results=6),\n        glean_search('PingOne Authorize AI', sort_by_recency=True, num_results=6),\n        glean_search('The AI story', sort_by_recency=True, num_results=5),\n        web_search('Okta ID-JAG site:okta.com'),\n    )", "language": "python", "start_line": 42, "end_line": 49}, "technical_big_rocks": {"kind": "code", "code": "    # Statuses are intentionally carried forward from the existing dashboard structure,\n    # while the descriptive copy is refreshed against the latest docs and public references.\n    items = [\n        {\n            'rank': 1,\n            'title': 'Agent identity & lifecycle',\n            'status': 'green',\n            'status_label': 'GREEN',\n            'why': 'This is the foundation of the story: agents need to exist as first-class identities with ownership, lifecycle, credentials, and access controls.',\n            'where': 'Current product docs continue to show AI agents as first-class OAuth identities that can be onboarded, enabled, updated, disabled, and managed with ownership and lifecycle controls.',\n            'citation': 'item_1',\n        },\n        {\n            'rank': 2,\n            'title': 'Delegated access / token exchange',\n            'status': 'yellow',\n            'status_label': 'YELLOW',\n            'why': 'This is what makes agent-on-behalf-of-user access secure without reusing human credentials directly.',\n            'where': 'The current PingOne and AIC AI-agent documentation reinforces token exchange and on-behalf-of flows, but it still reads as a capability pillar that needs broader field simplification and repetition in the story.',\n            'citation': 'item_2',\n        },\n        {\n            'rank': 3,\n            'title': 'Fine-grained authorization for agent-to-tool/resource access',\n            'status': 'yellow',\n            'status_label': 'YELLOW',\n            'why': 'This is where the story moves from basic app registration to real policy control over what an agent can do, against which APIs, tools, and resources.',\n            'where': 'PingOne Authorize is clearly positioned as the policy layer, with services, statements, and dynamic authorization features, but the full delegated-agent story still benefits from clearer end-to-end packaging.',\n            'citation': 'item_3',\n        },\n        {\n            'rank': 4,\n            'title': 'MCP runtime enforcement / gateway',\n            'status': 'yellow',\n            'status_label': 'YELLOW',\n            'why': 'This is the runtime control plane for validating, auditing, and enforcing policy when agents access tools and APIs.',\n            'where': 'Current docs show PingOne Authorize integrating natively with PingGateway and other gateway patterns for API Access Management, which is strong, but still feels like an emerging architecture pattern rather than a fully normalized story in every field motion.',\n            'citation': 'item_4',\n        },\n        {\n            'rank': 5,\n            'title': 'Cross-platform governance & discovery for external agent platforms',\n            'status': 'red',\n            'status_label': 'RED',\n            'why': 'Real customers will use multiple runtimes and external agent platforms. If Ping cannot discover, govern, and integrate across them, the AI story stays incomplete.',\n            'where': 'The current AI story still emphasizes broad control across tools and services, but cross-platform discovery, governance, and runtime integration remain the clearest open gap relative to the ambition of the story.',\n            'citation': 'item_5',\n        },\n        {\n            'rank': 6,\n            'title': 'ID-JAG (AXA)',\n            'status': 'red',\n            'status_label': 'RED',\n            'why': 'This is a concrete competitive signal around delegated cross-app identity propagation for agents and apps.',\n            'where': 'Okta continues to position ID-JAG in Cross-App Access as a short-lived, one-time-use, downscoped identity assertion that can be exchanged for scoped access to a target app or agent. That makes it an externally visible competitive narrative we should track directly.',\n            'citation': 'item_6',\n        },\n        {\n            'rank': 7,\n            'title': 'PingOne Authorize around AI features',\n            'status': 'yellow',\n            'status_label': 'ACTIVE / YELLOW',\n            'why': 'Authorize is becoming the policy brain for AI use cases where customers need runtime, context-aware control over agent actions.',\n            'where': 'The current documentation and developer content tie Authorize to AI agents, PingGateway, policy statements, risk/context services, and ChatGPT-app security patterns. That is strong momentum, but it is still an area to package more explicitly as part of the overall AI story.',\n            'citation': 'item_7',\n        },\n    ]", "language": "python", "start_line": 74, "end_line": 140}, "company_items": {"kind": "code", "code": "    # These rows come from the uploaded image supplied by the user. We preserve\n    # the image's column-2 categories and flesh out the descriptions for display.\n    groups = [\n        {\n            'title': 'Other / Uncategorized',\n            'items': [\n                {\n                    'rank': 8,\n                    'title': 'Demos (demo engineering bucket)',\n                    'badge_label': 'OTHER',\n                    'status': 'green',\n                    'status_label': 'GREEN',\n                    'detail_1': 'A reusable bucket for polished demo assets, demo engineering environments, walkthroughs, recordings, and repeatable customer-facing showcases.',\n                    'detail_2': 'This helps turn one-off AI stories into repeatable field motions that can be reused across accounts and specialist teams.',\n                    'citation': 'company_items_image',\n                },\n                {\n                    'rank': 9,\n                    'title': 'Architecture patterns',\n                    'badge_label': 'OTHER',\n                    'status': 'red',\n                    'status_label': 'RED',\n                    'detail_1': 'Reference patterns for the main AI designs we need to explain repeatedly: personal assistants, digital assistants, delegated access, MCP protection, and agent-to-agent flows.',\n                    'detail_2': 'This gives the field a standard way to frame solution designs without rebuilding the architecture narrative from scratch each time.',\n                    'citation': 'company_items_image',\n                },\n                {\n                    'rank': 10,\n                    'title': 'Customer Office Hours',\n                    'badge_label': 'OTHER',\n                    'status': 'red',\n                    'status_label': 'RED',\n                    'detail_1': 'A structured forum for live customer Q&A, design validation, working sessions, and follow-up guidance around Identity for AI opportunities.',\n                    'detail_2': 'This helps accelerate deal progression while also creating a feedback loop from real customer objections and design questions back into the story and roadmap.',\n                    'citation': 'company_items_image',\n                },\n            ],\n        },\n        {\n            'title': 'Company Issues (name TBD)',\n            'items': [\n                {\n                    'rank': 11,\n                    'title': 'Slide Deck – Cohesive Ping for all AI story / Blueprint for AI',\n                    'badge_label': 'COMPANY ISSUE',\n                    'status': 'red',\n                    'status_label': 'RED',\n                    'detail_1': 'A single cohesive company narrative deck that aligns products, positioning, use cases, and reference architecture into one repeatable AI story.',\n                    'detail_2': 'This fills the internal storytelling gap between product details and field messaging, so teams present one joined-up blueprint instead of fragmented product views.',\n                    'citation': 'company_items_image',\n                },\n            ],\n        },\n        {\n            'title': 'Platform Features',\n            'items': [\n                {\n                    'rank': 12,\n                    'title': 'Product roadmaps across all 4 platforms',\n                    'badge_label': 'PLATFORM FEATURE',\n                    'status': 'red',\n                    'status_label': 'RED',\n                    'detail_1': 'A unified roadmap view showing current and planned AI capabilities across the major platforms involved in the story.',\n                    'detail_2': 'This helps expose sequencing, overlaps, and dependencies so the field can explain where the story is real now versus where it is still evolving.',\n                    'citation': 'company_items_image',\n                },\n                {\n                    'rank': 13,\n                    'title': 'Protocol vetting and updates',\n                    'badge_label': 'PLATFORM FEATURE',\n                    'status': 'yellow',\n                    'status_label': 'YELLOW',\n                    'detail_1': 'An ongoing track for evaluating and updating Ping’s position on emerging protocols and patterns such as MCP, token exchange, delegated-agent flows, and related standards.',\n                    'detail_2': 'This matters because the AI story is partly a standards story, and product positioning needs to stay aligned as the protocols and market language evolve.',\n                    'citation': 'company_items_image',\n                },\n            ],\n        },\n    ]", "language": "python", "start_line": 172, "end_line": 250}, "technical_counts": {"kind": "code", "code": "    counts = status_counts(technical_items, company_groups)", "language": "python", "start_line": 263, "end_line": 263}, "item_1": {"kind": "text", "explanation": "Current lifecycle guidance comes from [Secure your AI-driven solutions using AI agents | PingOne Advanced Identity Cloud](https://docs.pingidentity.com/pingoneaic/release-notes/rapid-channel/ai-agents.html) and the current AIC overview [Secure your AI-driven solutions using AI agents | PingOne Advanced Identity Cloud](https://docs.pingidentity.com/pingoneaic/release-notes/rapid-channel/ai-agents.html).", "language": "text"}, "item_2": {"kind": "text", "explanation": "Delegated access is reinforced in [Secure your AI-driven solutions using AI agents | PingOne Advanced Identity Cloud](https://docs.pingidentity.com/pingoneaic/release-notes/rapid-channel/ai-agents.html) and the AIC on-behalf-of flow page [Configure an \"on behalf of\" authentication flow for AI agents | PingOne Advanced Identity Cloud](https://docs.pingidentity.com/pingoneaic/release-notes/rapid-channel/ai-agents-configure-on-behalf-of-authentication-flow.html).", "language": "text"}, "item_3": {"kind": "text", "explanation": "Fine-grained policy control is grounded in [Authorization services | PingOne](https://docs.pingidentity.com/pingone/authorization_using_pingone_authorize/p1az_services.html) and [Statements | PingOne](https://docs.pingidentity.com/pingone/authorization_using_pingone_authorize/p1az_policy_statements.html).", "language": "text"}, "item_4": {"kind": "text", "explanation": "Gateway/runtime enforcement is reflected in [PingOne Authorize API gateway integrations | PingOne](https://docs.pingidentity.com/pingone/authorization_using_pingone_authorize/p1az_api_gateway_is.html) and [Authorization services | PingOne](https://docs.pingidentity.com/pingone/authorization_using_pingone_authorize/p1az_services.html).", "language": "text"}, "item_5": {"kind": "text", "explanation": "The open cross-platform story is anchored in the current internal narrative doc [The AI story](https://docs.google.com/document/d/115aPJIIrPVUO2_6rKJHBNBmntKKrjkj7KOudfrSJtQA) alongside the broad AI-agent platform framing in [Secure your AI-driven solutions using AI agents | PingOne Advanced Identity Cloud](https://docs.pingidentity.com/pingoneaic/release-notes/rapid-channel/ai-agents.html).", "language": "text"}, "item_6": {"kind": "text", "explanation": "The ID-JAG competitive signal comes from Okta’s public material: [Okta Support - Secure an Imported Amazon Bedrock AgentCore Agent](https://support.okta.com/help/s/article/secure-an-imported-amazon-bedrock-agentcore-agent?language=en_US) and [Securing the agentic enterprise: The blueprint in practice](https://www.okta.com/blog/ai/okta-securing-ai-agent-identity/).", "language": "text"}, "item_7": {"kind": "text", "explanation": "Authorize AI updates are visible across [Authorization services | PingOne](https://docs.pingidentity.com/pingone/authorization_using_pingone_authorize/p1az_services.html), [PingOne Authorize API gateway integrations | PingOne](https://docs.pingidentity.com/pingone/authorization_using_pingone_authorize/p1az_api_gateway_is.html), [Statements | PingOne](https://docs.pingidentity.com/pingone/authorization_using_pingone_authorize/p1az_policy_statements.html), and the developer portal tag page [Tag: #PingOne Authorize | Ping Identity Developer Portal](https://developer.pingidentity.com/blog/tag/pingone-authorize/).", "language": "text"}, "company_items_image": {"kind": "text", "explanation": "These Company Items were transcribed from the uploaded image provided in this conversation: [image.png](https://pingidentity-be.glean.com/api/v1/downloadchatfile/5a7a4ecb861d4fab83376c3c0e6a38f0).", "language": "text"}}};
+  </script>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121933;
+      --text:#eef2ff;
+      --muted:#a7b1d1;
+      --line:#27345f;
+      --green:#22c55e;
+      --yellow:#f59e0b;
+      --red:#ef4444;
+      --shadow:0 12px 30px rgba(0,0,0,.28);
+      --radius:18px;
+      --artifact-bg: var(--bg);
+      --artifact-panel: var(--panel);
+      --artifact-text: var(--text);
+      --artifact-muted: var(--muted);
+      --artifact-line: var(--line);
+      --artifact-green: var(--green);
+      --artifact-yellow: var(--yellow);
+      --artifact-red: var(--red);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(79,70,229,.25), transparent 28%),
+        radial-gradient(circle at top left, rgba(34,197,94,.12), transparent 24%),
+        var(--artifact-bg);
+      color:var(--artifact-text);
+    }
+    .wrap{max-width:1200px;margin:0 auto;padding:32px 24px 56px}
+    .hero{display:grid;gap:12px;margin-bottom:24px}
+    .eyebrow{color:#9fb0ff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05}
+    .sub{color:var(--artifact-muted);max-width:900px;font-size:16px;line-height:1.5}
+    .meta{color:var(--artifact-muted);font-size:13px}
+    .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+    .stat,.card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--artifact-line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .stat{padding:18px 18px 16px}
+    .stat .k{font-size:12px;color:var(--artifact-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .stat .v{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:800}
+    .dot{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.04)}
+    .green{background:var(--artifact-green)}
+    .yellow{background:var(--artifact-yellow)}
+    .red{background:var(--artifact-red)}
+    .legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 24px;color:var(--artifact-muted);font-size:14px}
+    .legend-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--artifact-line);border-radius:999px;background:rgba(255,255,255,.02)}
+    .section-heading{color:#8ea0da;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:28px 0 12px;font-weight:700}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    .card{padding:18px;position:relative;overflow:hidden}
+    .card::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;opacity:.95}
+    .green-card::after{background:var(--artifact-green)}
+    .yellow-card::after{background:var(--artifact-yellow)}
+    .red-card::after{background:var(--artifact-red)}
+    .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .rank{color:#91a3df;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+    .title{font-size:21px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800;letter-spacing:.03em;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+    .green-badge{color:#b7f7cb}
+    .yellow-badge{color:#ffe0a3}
+    .red-badge{color:#ffc0c0}
+    .section-label{color:#8ea0da;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 8px;font-weight:700}
+    .body{color:#dbe3ff;line-height:1.55;font-size:15px}
+    ul{margin:8px 0 0 18px;padding:0;color:#cad5fb}
+    li{margin:6px 0}
+    .footer-note{margin-top:28px;color:var(--artifact-muted);font-size:13px;line-height:1.5;border-top:1px solid var(--artifact-line);padding-top:18px}
+    .no-data{max-width:720px;margin:64px auto;padding:24px;border:1px solid var(--artifact-line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--artifact-text)}
+    @media (max-width: 900px){.summary,.grid{grid-template-columns:1fr}.top{flex-direction:column}}
+    @media print {
+      body { margin:0; padding:0.4in 0.6in; background:#fff; color:#111; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .wrap { max-width:none; padding:0; }
+      .stat,.card,.legend-item { break-inside:avoid; box-shadow:none; }
+      .summary,.grid { gap:12px; }
+      .legend { margin-bottom:16px; }
+    }
+  </style>
+
+<style data-live-web-app-citations>
+  .citation-python-code {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0;
+    padding: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #e5e7eb;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+  .citation-python-code code {
+    display: grid;
+    gap: 0;
+    min-width: 0;
+    font: inherit;
+  }
+  .citation-code-line {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    min-width: 0;
+  }
+  .citation-code-line-number {
+    padding-right: 12px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: inherit;
+    text-align: right;
+    user-select: none;
+  }
+  .citation-code-line-source {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .citation-token-comment { color: #94a3b8; }
+  .citation-token-keyword { color: #93c5fd; font-weight: 600; }
+  .citation-token-number { color: #fbbf24; }
+  .citation-token-string { color: #86efac; }
+  .glean-citation {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: baseline;
+    box-sizing: border-box;
+    min-width: 18px;
+    height: 18px;
+    margin: 0 1px;
+    padding: 0 5px;
+    border: 1px solid var(--theme-border-light, #e5e5e5);
+    border-radius: 9px;
+    background: var(--theme-background-light, #f6f6f6);
+    color: var(--theme-text-secondary, #727272);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .glean-citation:hover {
+    background: var(--theme-background-mid, #f0f0f0);
+    color: var(--theme-text-primary, #1b1b1b);
+  }
+  .glean-citation:focus-visible {
+    outline: 2px solid var(--theme-primary-brand, #343ced);
+    outline-offset: 1px;
+  }
+  .glean-citation-popover {
+    position: absolute;
+    z-index: 2147483647;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: min(500px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 16px);
+    overflow: auto;
+    background: var(--theme-background, #ffffff);
+    border: 1px solid var(--theme-border-dark, #cccccc);
+    border-radius: 12px;
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25);
+    color: var(--theme-text-primary, #1b1b1b);
+    font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", sans-serif;
+  }
+  .glean-citation-popover[hidden] {
+    display: none;
+  }
+  .glean-citation-content {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 20px 20px 8px;
+  }
+  .glean-citation-content:last-child {
+    padding-bottom: 20px;
+  }
+  .glean-citation-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.125px;
+    color: var(--theme-text-primary, #1b1b1b);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .glean-citation-text a {
+    color: var(--theme-primary-brand, #343ced);
+  }
+  .glean-citation-popover .citation-python-code {
+    max-height: 320px;
+    overflow: auto;
+  }
+  .glean-citation-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    padding: 0 20px 12px;
+  }
+  .glean-citation-toggle {
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--theme-border-light, #e5e5e5);
+    border-radius: 8px;
+    background: var(--theme-background, #ffffff);
+    color: var(--theme-text-primary, #1b1b1b);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .glean-citation-toggle:hover {
+    background: var(--theme-background-light, #f6f6f6);
+  }
+  .glean-citation-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    box-sizing: border-box;
+    height: 34px;
+    padding: 0 4px;
+    background: var(--theme-background-light, #f6f6f6);
+    border: 1px solid var(--theme-border-light, #e5e5e5);
+    border-radius: 12px;
+  }
+  .glean-citation-segment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--theme-text-secondary, #727272);
+    cursor: pointer;
+  }
+  .glean-citation-segment[aria-selected="true"] {
+    background: var(--theme-background, #ffffff);
+    color: var(--theme-text-primary, #1b1b1b);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+  }
+  .glean-citation-segment svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+  @media print {
+    .glean-citation,
+    .glean-citation-popover { display: none !important; }
+  }
+</style>
+<script data-live-web-app-citations>
+  (function() {
+    var tokenPattern = /(?:\"\"\"[\s\S]*?\"\"\"|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[^\n]*|\b(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b|\b\d+(?:\.\d+)?\b)/g;
+    var keywordPattern = /^(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)$/;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function(ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+    }
+
+    function tokenClass(token) {
+      if (token.charAt(0) === '#') return 'citation-token-comment';
+      if (keywordPattern.test(token)) return 'citation-token-keyword';
+      if (/^\d/.test(token)) return 'citation-token-number';
+      return 'citation-token-string';
+    }
+
+    function highlightPython(code) {
+      var source = String(code || '');
+      var output = '';
+      var lastIndex = 0;
+      source.replace(tokenPattern, function(token, offset) {
+        output += escapeHtml(source.slice(lastIndex, offset));
+        output += '<span class="' + tokenClass(token) + '">' + escapeHtml(token) + '</span>';
+        lastIndex = offset + token.length;
+        return token;
+      });
+      return output + escapeHtml(source.slice(lastIndex));
+    }
+
+    function renderPythonCode(code, startLine) {
+      var lines = String(code || '').split('\n');
+      var parsedStartLine = Number(startLine);
+      var firstLine = Number.isFinite(parsedStartLine) && parsedStartLine > 0 ? parsedStartLine : 1;
+      var renderedLines = lines.map(function(line, index) {
+        return '<span class="citation-code-line">' +
+          '<span class="citation-code-line-number">' + (firstLine + index) + '</span>' +
+          '<span class="citation-code-line-source">' + highlightPython(line) + '</span>' +
+          '</span>';
+      }).join('');
+      return '<pre class="citation-python-code"><code class="language-python">' +
+        renderedLines +
+        '</code></pre>';
+    }
+
+    function getFullCode() {
+      var citations = (window.APP_DATA && window.APP_DATA.citations) || {};
+      return citations.__refresh_data_py__ && citations.__refresh_data_py__.code;
+    }
+
+    var iconInfo = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"></circle><path d="M8 7.25v3.4"></path><path d="M8 5.05h.01"></path></svg>';
+    var iconCode = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.75 5 2.75 8l3 3"></path><path d="M10.25 5l3 3-3 3"></path></svg>';
+    var markdownLinkPattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+
+    function renderText(value) {
+      return escapeHtml(value || '').replace(markdownLinkPattern, function(match, label, url) {
+        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+      });
+    }
+
+    function citationViews(citation, note) {
+      if (!citation) return [];
+      if (citation.kind === 'text') return citation.explanation ? ['info'] : [];
+      var views = [];
+      if (citation.code) {
+        if (note) views.push('info');
+        views.push('code');
+      }
+      return views;
+    }
+
+    var popoverElement = null;
+    var activeTrigger = null;
+    var activeCitation = null;
+    var activeNote = '';
+    var repositionHandle = null;
+
+    function ensurePopover() {
+      if (popoverElement && popoverElement.isConnected) return popoverElement;
+      popoverElement = document.createElement('div');
+      popoverElement.className = 'glean-citation-popover';
+      popoverElement.setAttribute('role', 'dialog');
+      popoverElement.hidden = true;
+      document.body.appendChild(popoverElement);
+      return popoverElement;
+    }
+
+    function renderCodePanel(citation) {
+      var fullCode = getFullCode();
+      var hasFullCode = fullCode && fullCode !== citation.code;
+      var showingFull = popoverElement.dataset.full === 'true' && hasFullCode;
+      return renderPythonCode(showingFull ? fullCode : (citation.code || ''), showingFull ? 1 : (citation.start_line || 1));
+    }
+
+    function renderActiveView(citation, view) {
+      if (view === 'code') return renderCodePanel(citation);
+      var text = citation.kind === 'text' ? citation.explanation : activeNote;
+      return text ? '<p class="glean-citation-text">' + renderText(text) + '</p>' : '';
+    }
+
+    function renderPopover() {
+      if (!activeCitation) return;
+      var views = citationViews(activeCitation, activeNote);
+      var view = popoverElement.dataset.view;
+      if (views.indexOf(view) === -1) {
+        view = views[0] || 'info';
+        popoverElement.dataset.view = view;
+      }
+      var fullCode = getFullCode();
+      var hasFullCode = fullCode && fullCode !== activeCitation.code;
+      var segmented = views.length > 1
+        ? '<div class="glean-citation-segmented" role="tablist">' +
+            '<button type="button" class="glean-citation-segment" role="tab" data-glean-citation-view="info" aria-label="Explanation" aria-selected="' + (view === 'info') + '">' + iconInfo + '</button>' +
+            '<button type="button" class="glean-citation-segment" role="tab" data-glean-citation-view="code" aria-label="Code" aria-selected="' + (view === 'code') + '">' + iconCode + '</button>' +
+          '</div>'
+        : '';
+      var toggle = view === 'code' && hasFullCode
+        ? '<button type="button" class="glean-citation-toggle" data-glean-citation-toggle-full>' +
+            (popoverElement.dataset.full === 'true' ? 'Show only relevant code' : 'Show full code') + '</button>'
+        : '';
+      var header = segmented || toggle ? '<div class="glean-citation-header">' + toggle + segmented + '</div>' : '';
+      popoverElement.innerHTML = '<div class="glean-citation-content">' + renderActiveView(activeCitation, view) + '</div>' + header;
+    }
+
+    function positionPopover() {
+      if (!activeTrigger || !popoverElement || popoverElement.hidden) return;
+      var margin = 8;
+      var rect = activeTrigger.getBoundingClientRect();
+      var width = popoverElement.offsetWidth;
+      var height = popoverElement.offsetHeight;
+      var viewportWidth = document.documentElement.clientWidth;
+      var viewportHeight = window.innerHeight;
+      var left = Math.max(margin, Math.min(rect.left, viewportWidth - width - margin));
+      var placeBelow = viewportHeight - rect.bottom >= height + margin || rect.top < height + margin;
+      var top = placeBelow ? rect.bottom + margin : rect.top - height - margin;
+      top = Math.max(margin, top);
+      popoverElement.style.left = (left + window.scrollX) + 'px';
+      popoverElement.style.top = (top + window.scrollY) + 'px';
+    }
+
+    function scheduleReposition() {
+      if (repositionHandle) return;
+      repositionHandle = window.requestAnimationFrame(function() {
+        repositionHandle = null;
+        positionPopover();
+      });
+    }
+
+    function closeCitation() {
+      if (!popoverElement || popoverElement.hidden) return;
+      popoverElement.hidden = true;
+      popoverElement.innerHTML = '';
+      activeTrigger = null;
+      activeCitation = null;
+      activeNote = '';
+    }
+
+    function openCitation(trigger, name) {
+      var citation = ((window.APP_DATA && window.APP_DATA.citations) || {})[name];
+      var note = trigger.getAttribute('data-citation-note') || '';
+      if (!citation || !citationViews(citation, note).length) return;
+      ensurePopover();
+      if (activeTrigger === trigger && !popoverElement.hidden) {
+        closeCitation();
+        return;
+      }
+      activeTrigger = trigger;
+      activeCitation = citation;
+      activeNote = note;
+      popoverElement.dataset.full = 'false';
+      popoverElement.dataset.view = citationViews(citation, note)[0];
+      popoverElement.hidden = false;
+      renderPopover();
+      positionPopover();
+    }
+
+    document.addEventListener('click', function(event) {
+      var target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      var trigger = target.closest('.glean-citation[data-citation]');
+      if (trigger) {
+        event.preventDefault();
+        openCitation(trigger, trigger.getAttribute('data-citation'));
+        return;
+      }
+      if (!popoverElement || popoverElement.hidden) return;
+      if (!target.closest('.glean-citation-popover')) {
+        closeCitation();
+        return;
+      }
+      var segment = target.closest('[data-glean-citation-view]');
+      if (segment) {
+        popoverElement.dataset.view = segment.getAttribute('data-glean-citation-view');
+        renderPopover();
+        positionPopover();
+        return;
+      }
+      if (target.closest('[data-glean-citation-toggle-full]')) {
+        popoverElement.dataset.full = popoverElement.dataset.full === 'true' ? 'false' : 'true';
+        renderPopover();
+        positionPopover();
+      }
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') closeCitation();
+    });
+    window.addEventListener('scroll', scheduleReposition, true);
+    window.addEventListener('resize', scheduleReposition);
+
+    window.LiveWebAppCitations = {
+      escapeHtml: escapeHtml,
+      highlightPython: highlightPython,
+      renderPythonCode: renderPythonCode,
+      renderText: renderText,
+      open: openCitation,
+      close: closeCitation
+    };
+  })();
+</script>
+
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    function el(tag, cls, html) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (html !== undefined) node.innerHTML = html;
+      return node;
+    }
+
+    function citation(name) {
+      return `<button class="glean-citation" data-citation="${name}" aria-label="Show source">i</button>`;
+    }
+
+    function statusClass(status) {
+      return status + '-card';
+    }
+
+    function badgeClass(status) {
+      return status + '-badge';
+    }
+
+    function colorDot(status) {
+      return `<span class="dot ${status}"></span>`;
+    }
+
+    function renderTechnicalCard(item) {
+      return `
+        <article class="card ${statusClass(item.status)}${item.rank === 5 || item.rank === 6 || item.rank === 7 ? ' style="grid-column:1 / -1;"' : ''}">
+          <div class="top">
+            <div>
+              <div class="rank">#${item.rank}</div>
+              <div class="title">${item.title} ${citation(item.citation)}</div>
+            </div>
+            <div class="badge ${badgeClass(item.status)}">${colorDot(item.status)}${item.status_label}</div>
+          </div>
+          <div class="section-label">Why it matters</div>
+          <div class="body">${item.why}</div>
+          <div class="section-label">Where we are</div>
+          <div class="body">${item.where}</div>
+        </article>`;
+    }
+
+    function renderCompanyCard(item) {
+      const style = item.rank === 11 ? ' style="grid-column:1 / -1;"' : '';
+      const status = item.status || 'red';
+      const label = item.status_label || item.badge_label || 'RED';
+      return `
+        <article class="card ${statusClass(status)}"${style}>
+          <div class="top">
+            <div>
+              <div class="rank">#${item.rank}</div>
+              <div class="title">${item.title} ${citation(item.citation)}</div>
+            </div>
+            <div class="badge ${badgeClass(status)}">${colorDot(status)}${label}</div>
+          </div>
+          <div class="section-label">What this covers</div>
+          <div class="body">${item.detail_1}</div>
+          <div class="section-label">Why it matters</div>
+          <div class="body">${item.detail_2}</div>
+        </article>`;
+    }
+
+    function renderApp(data) {
+      const app = document.getElementById('app');
+      const wrap = el('div', 'wrap');
+      wrap.innerHTML = `
+        <section class="hero">
+          <div class="eyebrow">Identity for AI</div>
+          <h1>${data.metadata.title}</h1>
+          <div class="sub">Live Glean-backed dashboard for the current technical big rocks in the AI story, plus the company-item backlog captured from the uploaded image.</div>
+          <div class="meta">Last refreshed: ${new Date(data.metadata.generated_at).toLocaleString()} · ${data.metadata.note}</div>
+        </section>
+
+        <section class="summary">
+          <div class="stat">
+            <div class="k">Green ${citation('technical_counts')}</div>
+            <div class="v"><span class="dot green"></span>${data.counts.green}</div>
+          </div>
+          <div class="stat">
+            <div class="k">Yellow ${citation('technical_counts')}</div>
+            <div class="v"><span class="dot yellow"></span>${data.counts.yellow}</div>
+          </div>
+          <div class="stat">
+            <div class="k">Red ${citation('technical_counts')}</div>
+            <div class="v"><span class="dot red"></span>${data.counts.red}</div>
+          </div>
+        </section>
+
+        <section class="legend">
+          <div class="legend-item"><span class="dot green"></span>Green = materially present now</div>
+          <div class="legend-item"><span class="dot yellow"></span>Yellow = credible but incomplete</div>
+          <div class="legend-item"><span class="dot red"></span>Red = major gap</div>
+        </section>
+
+        <div class="section-heading">Technical big rocks ${citation('technical_big_rocks')}</div>
+        <section class="grid" id="technical-grid"></section>
+      `;
+
+      const technicalGrid = wrap.querySelector('#technical-grid');
+      data.technical_items.forEach(item => technicalGrid.insertAdjacentHTML('beforeend', renderTechnicalCard(item)));
+
+      data.company_groups.forEach(group => {
+        const heading = el('div', 'section-heading', `${group.title} ${citation('company_items_image')}`);
+        wrap.appendChild(heading);
+        const grid = el('section', 'grid');
+        group.items.forEach(item => grid.insertAdjacentHTML('beforeend', renderCompanyCard(item)));
+        wrap.appendChild(grid);
+      });
+
+      const footer = el('section', 'footer-note', 'Status totals at the top reflect the Technical big rocks section only. Company Items below are grouped using the uploaded image categories and shown separately.');
+      wrap.appendChild(footer);
+      app.appendChild(wrap);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!window.APP_DATA || window.APP_DATA.error) {
+        document.getElementById('app').innerHTML = '<div class="no-data">Data unavailable.</div>';
+        return;
+      }
+      renderApp(window.APP_DATA);
+    });
+  </script>
+  <script>
+    window.GleanBridge && window.GleanBridge.postMessage({
+      actionId: 'export-pdf',
+      type: 'glean-add-menu',
+      metadata: { label: 'Export as PDF', icon: 'export' }
+    });
+    if (window.GleanBridge) {
+      window.GleanBridge.onMessage('action', function(data) {
+        if (data.actionId === 'export-pdf') window.print();
+      });
+    }
+    function prepareChartsForPrint() {
+      if (!window.echarts) return;
+      document.querySelectorAll('[_echarts_instance_]').forEach(function(el) {
+        var chart = echarts.getInstanceByDom(el);
+        if (!chart) return;
+        var img = new Image();
+        img.src = chart.getDataURL({ type: 'png', pixelRatio: 2 });
+        img.className = 'print-chart-img';
+        img.style.cssText = 'width:100%;height:100%;object-fit:contain;position:absolute;top:0;left:0;z-index:10;';
+        el.dataset.prevPosition = el.style.position;
+        el.style.position = 'relative';
+        el.appendChild(img);
+      });
+    }
+    function cleanUpAfterPrint() {
+      document.querySelectorAll('[_echarts_instance_]').forEach(function(el) {
+        var img = el.querySelector('.print-chart-img');
+        if (!img) return;
+        img.remove();
+        el.style.position = el.dataset.prevPosition || '';
+        delete el.dataset.prevPosition;
+      });
+    }
+    window.addEventListener('beforeprint', prepareChartsForPrint);
+    window.addEventListener('afterprint', cleanUpAfterPrint);
+  </script>
+</body>
+</html>
