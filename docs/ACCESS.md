@@ -8,7 +8,7 @@ Authenticated users reach the same paths (`/`, `/learning/...`, etc.) through th
 
 **https://curtismu7.github.io/ping-public-docs/**
 
-This URL shows a sign-in message and a link to the auth server. Update the default `href` on the gate page (or pass `?authLogin=https://your-host/login`) so employees know where to sign in.
+This URL shows a sign-in message and a link to the Fly.io auth server at **https://fortress-chat-pages.fly.dev/login**.
 
 ## Run the auth server locally
 
@@ -38,7 +38,7 @@ Development uses `DOCS_REDIRECT_URI=http://localhost:3000/oauth/callback`.
 1. In PingOne Admin, open your **Environment** and go to **Applications**.
 2. **Add application** → **Web app** (or OIDC web).
 3. Configure:
-   - **Redirect URIs**: `http://localhost:3000/oauth/callback` for local dev; add your production URL (e.g. `https://your-service.onrender.com/oauth/callback`).
+   - **Redirect URIs**: `http://localhost:3000/oauth/callback` for local dev; production: `https://fortress-chat-pages.fly.dev/oauth/callback` only.
    - **Response type**: Code (Authorization Code).
    - **Grant types**: Authorization Code; enable PKCE if shown.
    - **Scopes**: `openid`, `profile`, `email` (must return `email` in userinfo for domain checks).
@@ -48,20 +48,14 @@ Development uses `DOCS_REDIRECT_URI=http://localhost:3000/oauth/callback`.
 
 ## Deploy the auth server
 
-Deploy the **repository root** (or `server/` with `protected/` available at `../protected`) to any Node host. The app reads `protected/` relative to the repo layout.
-
-| Platform | Notes |
-|----------|--------|
-| **Render** | Web service, build `cd server && npm install`, start `node index.js`, set env vars, `NODE_ENV=production`. |
-| **Fly.io** | Docker or `fly launch` with `WORKDIR` including repo; set secrets for env. |
-| **Kubernetes** | Container image with repo; mount or bake `protected/`; ingress TLS; set `DOCS_REDIRECT_URI` to public HTTPS callback. |
+Deploy the **repository root** Dockerfile to **Fly.io** (`fortress-chat-pages.fly.dev`). See **[HOSTING.md](./HOSTING.md)**.
 
 Production checklist:
 
 - `NODE_ENV=production` (secure session cookies)
 - `SESSION_SECRET` — strong random value
-- `DOCS_REDIRECT_URI` — exact HTTPS callback registered in PingOne
-- Point users to `https://your-auth-host/login` (update gate page link)
+- `DOCS_REDIRECT_URI=https://fortress-chat-pages.fly.dev/oauth/callback` (must match PingOne exactly)
+- Gate page links to `https://fortress-chat-pages.fly.dev/login`
 
 ## Routes
 

@@ -7,8 +7,8 @@ Internal Ping documentation (AI gateways, learning hub, dashboards). **GitHub Pa
 
 | Surface | URL / path | Content |
 |---------|------------|---------|
-| **Public gate (GitHub Pages)** | https://curtismu7.github.io/ping-public-docs/ | Sign-in required message; link to auth server |
-| **Authenticated docs** | Your deployed auth server (e.g. `/login` then `/`) | Full site from `protected/` |
+| **Public gate (GitHub Pages)** | https://curtismu7.github.io/ping-public-docs/ | Sign-in required message; link to Fly auth server |
+| **Authenticated docs (Fly.io)** | https://fortress-chat-pages.fly.dev/login | Full site from `protected/` after PingOne sign-in |
 
 See **[docs/ACCESS.md](docs/ACCESS.md)** for local run and PingOne setup; **[docs/HOSTING.md](docs/HOSTING.md)** for Fly/Docker deployment.
 

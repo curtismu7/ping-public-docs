@@ -47,13 +47,9 @@ CI: add `FLY_API_TOKEN` to GitHub secrets; pushes to `main` that touch `server/`
 
 ### 4. GitHub Pages gate link
 
-[`public/index.html`](../public/index.html) **Sign in** button should point to:
+[`public/index.html`](../public/index.html) **Sign in** button points to:
 
 `https://fortress-chat-pages.fly.dev/login`
-
-Optional query override on the gate page:
-
-`https://curtismu7.github.io/ping-public-docs/?authLogin=https://fortress-chat-pages.fly.dev/login`
 
 ## Expected Results
 
